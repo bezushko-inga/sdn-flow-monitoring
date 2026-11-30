@@ -41,6 +41,14 @@ python3 -m pytest -q
 
 ### Flow Monitoring
 
+Терминал 1 - запуск контроллера:
+
+```bash
+osken-manager --ofp-tcp-listen-port 6653 tasks/task_1/task.py
+```
+
+Терминал 2:
+
 ```bash
 sudo "$(which python3)" tests/integration/check_live.py --task 1
 ```
@@ -49,11 +57,19 @@ sudo "$(which python3)" tests/integration/check_live.py --task 1
 
 ```text
 PASS: basic IPv4 connectivity
-PASS: measured traffic, max observed pps=210.89
+PASS: measured traffic, max observed pps=204.88
 ```
 Integration тесты для первого задания успешно прошли.
 
 ### Anomaly Detection
+
+Терминал 1 - запуск контроллера:
+
+```bash
+osken-manager --ofp-tcp-listen-port 6653 tasks/task_2/task.py
+```
+
+Терминал 2:
 
 ```bash
 sudo "$(which python3)" tests/integration/check_live.py --task 2
@@ -63,7 +79,7 @@ sudo "$(which python3)" tests/integration/check_live.py --task 2
 
 ```text
 PASS: basic IPv4 connectivity
-PASS: measured traffic, max observed pps=202.87
+PASS: measured traffic, max observed pps=199.79
 PASS: temporary drop rule installed for anomalous source
 ```
 
@@ -71,10 +87,32 @@ Integration тесты для второго задания успешно пр�
 
 ## JSON Metrics
 
-## OpenFlow Rules
+Терминал 1 - запуск контроллера:
 
-### Before Blocking
+```bash
+osken-manager --ofp-tcp-listen-port 6653 tasks/task_1/task.py
+```
 
-### During Blocking
+Терминал 2 - запуск Mininet:
 
-### After Block Expiration
+```bash
+sudo "$(which python3)" tasks/task_1/mininet_cli.py
+```
+
+Mininet:
+
+```bash
+pingall
+h1 ping -i 0.01 -c 2000 10.0.0.4
+```
+
+Терминал 3 - получение метрик: 
+
+```bash
+cat runtime/metrics.json
+```
+
+Полученные метрики
+
+```text
+```
