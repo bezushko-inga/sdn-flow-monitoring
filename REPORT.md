@@ -169,3 +169,57 @@ cat runtime/metrics.json
   }
 }
 ```
+
+## OpenFlow Rules
+
+Терминал 1 - запуск контроллера:
+
+```bash
+osken-manager --ofp-tcp-listen-port 6653 tasks/task_2/task.py
+```
+
+Терминал 2 - запуск Mininet:
+
+```bash
+sudo "$(which python3)" tasks/task_2/mininet_cli.py
+```
+
+### Before Blocking
+
+Mininet:
+
+```bash
+pingall
+```
+
+Терминал 3:
+
+```bash
+sudo ovs-ofctl -O OpenFlow13 dump-flows s1
+```
+
+Вывод:
+
+```text
+
+```
+
+### After Blocking
+
+Mininet:
+
+```bash
+h1 ping -i 0.01 -c 1000 10.0.0.4
+```
+
+Терминал 3:
+
+```bash
+sudo ovs-ofctl -O OpenFlow13 dump-flows s1
+```
+
+Вывод:
+
+```text
+
+```
