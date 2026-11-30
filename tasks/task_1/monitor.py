@@ -52,7 +52,11 @@ class FlowRateTracker:
             if (
                 prev_flow is not None
                 and delta > 0
-                and flow.duration >= prev_flow.duration
+                and (
+                    flow.duration is None
+                    or prev_flow.duration is None
+                    or flow.duration >= prev_flow.duration
+                )
             ):
                 states[2] += max(0, flow.packets - prev_flow.packets)
                 states[3] += max(0, flow.bytes - prev_flow.bytes)
